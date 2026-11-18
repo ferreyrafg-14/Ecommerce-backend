@@ -8,11 +8,13 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserRequestDto {
+public class RegisterRequestDto {
     @NotBlank(message = "El nombre es obligatorio")
+    @Size(min = 3 , max = 30)
     private String firstname;
 
     @NotBlank(message = "El apellido es obligatorio")
+    @Size(min = 3 , max = 50)
     private String lastname;
 
     @NotBlank
@@ -26,7 +28,8 @@ public class UserRequestDto {
 
     private Rol role;
 
-   @NotNull
+   @NotNull(message = "El dni es obligatorio")
+   @Positive
     private Integer dni;
 
    @NotNull

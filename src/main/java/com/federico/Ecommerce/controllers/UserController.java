@@ -1,7 +1,7 @@
 package com.federico.Ecommerce.controllers;
+import com.federico.Ecommerce.dto.request.User.RegisterRequestDto;
 import com.federico.Ecommerce.dto.request.User.UserPatchDto;
 import com.federico.Ecommerce.dto.request.User.UserPutDto;
-import com.federico.Ecommerce.dto.request.User.UserRequestDto;
 import com.federico.Ecommerce.dto.response.User.MessageResponseDto;
 import com.federico.Ecommerce.dto.response.User.UserResponseDto;
 import com.federico.Ecommerce.exception.ErrorResponse;
@@ -40,7 +40,7 @@ public class UserController {
     })
     @PostMapping("/register")
     public ResponseEntity<MessageResponseDto> createUser(
-            @Valid @RequestBody UserRequestDto dto) {
+            @Valid @RequestBody RegisterRequestDto dto) {
         service.createUser(dto);
         MessageResponseDto response = new MessageResponseDto("Usuario registrado correctamente ");
         return ResponseEntity.status(HttpStatus.CREATED).body(response);

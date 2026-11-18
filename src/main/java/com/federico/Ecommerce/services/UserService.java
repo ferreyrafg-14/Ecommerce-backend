@@ -2,7 +2,7 @@ package com.federico.Ecommerce.services;
 
 import com.federico.Ecommerce.dto.request.User.UserPatchDto;
 import com.federico.Ecommerce.dto.request.User.UserPutDto;
-import com.federico.Ecommerce.dto.request.User.UserRequestDto;
+import com.federico.Ecommerce.dto.request.User.RegisterRequestDto;
 import com.federico.Ecommerce.dto.response.User.UserResponseDto;
 import com.federico.Ecommerce.exception.ResourceNotFoundException;
 import com.federico.Ecommerce.mapper.UserMapper;
@@ -32,7 +32,7 @@ public class UserService {
 
     // POST
     @Transactional
-    public void createUser(UserRequestDto dto) {
+    public void createUser(RegisterRequestDto dto) {
         User user = userMapper.toEntity(dto);
         String encodedPassword = encoder.encode(dto.getPassword());
         user.setPassword(encodedPassword);
