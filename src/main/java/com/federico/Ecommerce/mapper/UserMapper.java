@@ -1,8 +1,8 @@
 package com.federico.Ecommerce.mapper;
 
+import com.federico.Ecommerce.dto.request.User.RegisterRequestDto;
 import com.federico.Ecommerce.dto.request.User.UserPatchDto;
 import com.federico.Ecommerce.dto.request.User.UserPutDto;
-import com.federico.Ecommerce.dto.request.User.UserRequestDto;
 import com.federico.Ecommerce.dto.response.User.UserResponseDto;
 import com.federico.Ecommerce.models.Entity.User;
 import org.mapstruct.*;
@@ -11,7 +11,7 @@ import org.mapstruct.*;
 public interface UserMapper {
 
     @Mapping(target = "password" ,  ignore = true)
-    User toEntity(UserRequestDto dto);
+    User toEntity(RegisterRequestDto dto);
 
     UserResponseDto toResponseDto(User entity);
 
