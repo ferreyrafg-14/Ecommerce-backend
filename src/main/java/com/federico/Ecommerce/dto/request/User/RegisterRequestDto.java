@@ -11,6 +11,8 @@ import java.time.LocalDate;
 public class RegisterRequestDto {
     @NotBlank(message = "El nombre es obligatorio")
     @Size(min = 3 , max = 30)
+    @Pattern(regexp = "^\\p{L}+([ '\\-]\\p{L}+)*$",
+            message = "Solo se permiten letras, espacios, apóstrofes y guiones")
     private String firstname;
 
     @NotBlank(message = "El apellido es obligatorio")

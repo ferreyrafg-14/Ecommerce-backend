@@ -4,6 +4,7 @@ import com.federico.Ecommerce.dto.request.User.UserPatchDto;
 import com.federico.Ecommerce.dto.request.User.UserPutDto;
 import com.federico.Ecommerce.dto.request.User.RegisterRequestDto;
 import com.federico.Ecommerce.dto.response.User.UserResponseDto;
+import com.federico.Ecommerce.exception.UserAlreadyExistsException;
 import com.federico.Ecommerce.exception.ResourceNotFoundException;
 import com.federico.Ecommerce.mapper.UserMapper;
 import com.federico.Ecommerce.models.Entity.User;
@@ -34,12 +35,16 @@ public class UserService {
     @Transactional
     public void createUser(RegisterRequestDto dto) {
         User user = userMapper.toEntity(dto);
+        if(repository.existsByDni(dto.getDni())){
+            throw new UserAlreadyExistsException("No se puede completar el registro porque el dni ingresado ya existe");
+        }
+        if(repository.existsByEmail(dto.getEmail())){
+            throw new UserAlreadyExistsException("El email ingresado ya existe.Intente con uno diferente");
+        }
         String encodedPassword = encoder.encode(dto.getPassword());
         user.setPassword(encodedPassword);
         repository.save(user);
         cartService.createCart(user);
-
-
     }
 
     // PUT

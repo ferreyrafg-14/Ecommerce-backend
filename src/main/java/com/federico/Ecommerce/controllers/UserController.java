@@ -30,11 +30,10 @@ public class UserController {
     }
 
     //POST
-    @Operation(summary = "Registra un usuario nuevo")
+    @Operation(summary = "Registrar un usuario nuevo")
     @ApiResponses({
             @ApiResponse(responseCode = "201" , description = "Usuario creado correctamente",
-            content = @Content(schema = @Schema(implementation = UserResponseDto.class ))),
-
+            content = @Content(schema = @Schema(implementation = UserResponseDto.class))),
             @ApiResponse(responseCode = "400" , description = "Datos no validos(campos faltantes" ,
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
