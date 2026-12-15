@@ -1,6 +1,6 @@
 package com.federico.Ecommerce.mapper;
 
-import com.federico.Ecommerce.dto.request.Product.ProductRequestDto;
+import com.federico.Ecommerce.dto.request.Product.RegisterProductDto;
 import com.federico.Ecommerce.dto.response.Product.ProductResponseDto;
 import com.federico.Ecommerce.models.Entity.Product;
 import org.mapstruct.*;
@@ -10,7 +10,7 @@ import org.mapstruct.*;
 public interface ProductMapper {
     @Mapping(target = "category" ,  source = "categoryId" , ignore = true)
     @Mapping(target = "brand ", source = "brand_Id" , ignore = true)
-    Product toEntity(ProductRequestDto dto);
+    Product toEntity(RegisterProductDto dto);
 
     @Mapping(target = "categoryId", source = "category.categoryId")
     @Mapping(target = "brand_Id" , source = "brand.brand_Id")

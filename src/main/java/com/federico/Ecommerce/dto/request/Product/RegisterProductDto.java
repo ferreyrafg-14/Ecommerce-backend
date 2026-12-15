@@ -1,28 +1,34 @@
 package com.federico.Ecommerce.dto.request.Product;
 import java.math.BigDecimal;
 
-import com.federico.Ecommerce.models.Entity.Category;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
 @Setter
 @Getter
-public class ProductRequestDto {
+public class RegisterProductDto {
 
+    @Pattern(
+            regexp = "^[a-zA-Z0-9ÁÉÍÓÚáéíóúÑñÜü .,+()/\\-]+$",
+            message = "El nombre contiene caracteres no permitidos"
+    )
     @NotBlank(message = "El nombre del producto es obligatorio")
     private String productName;
 
+    @Pattern(
+            regexp = "^[a-zA-Z0-9ÁÉÍÓÚáéíóúÑñÜüªº .,+()/\\-]+$",
+            message = "La descripción contiene caracteres no permitidos"
+    )
     @NotBlank(message = "La descripcion es obligatoria")
     private String description;
 
+    @Positive
     @NotNull(message = "El precio es obligatorio")
     @DecimalMin(value = "0.0", inclusive = false, message = "El precio debe ser mayor a 0")
     private BigDecimal price;
 
+    @Positive
     @NotNull(message = "El stock es obligatorio")
     @Min(value = 0, message = "El stock no puede ser negativo")
     private Integer stock;

@@ -1,13 +1,11 @@
 package com.federico.Ecommerce.services;
-import com.federico.Ecommerce.dto.request.Product.ProductRequestDto;
+import com.federico.Ecommerce.dto.request.Product.RegisterProductDto;
 import com.federico.Ecommerce.dto.response.Product.ProductResponseDto;
-import com.federico.Ecommerce.dto.response.User.UserResponseDto;
 import com.federico.Ecommerce.exception.ResourceNotFoundException;
 import com.federico.Ecommerce.mapper.ProductMapper;
 import com.federico.Ecommerce.models.Entity.Brand;
 import com.federico.Ecommerce.models.Entity.Category;
 import com.federico.Ecommerce.models.Entity.Product;
-import com.federico.Ecommerce.models.Entity.User;
 import com.federico.Ecommerce.repositories.BrandRepository;
 import com.federico.Ecommerce.repositories.CategoryRepository;
 import com.federico.Ecommerce.repositories.ProductRepository;
@@ -31,7 +29,7 @@ public class ProductService {
     }
 
     //POST
-    public ProductResponseDto createProduct(ProductRequestDto dto ) {
+    public ProductResponseDto createProduct(RegisterProductDto dto ) {
         Category categoryId = categoryRepository.findById(dto.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Categoría no encontrada"));
         Brand brandId = brandRepository.findById(dto.getBrand_Id())

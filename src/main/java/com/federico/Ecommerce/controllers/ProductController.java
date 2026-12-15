@@ -1,5 +1,5 @@
 package com.federico.Ecommerce.controllers;
-import com.federico.Ecommerce.dto.request.Product.ProductRequestDto;
+import com.federico.Ecommerce.dto.request.Product.RegisterProductDto;
 import com.federico.Ecommerce.dto.response.Product.ProductResponseDto;
 import com.federico.Ecommerce.services.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -38,7 +38,7 @@ public class ProductController {
     })
 
     @PostMapping
-    public ResponseEntity<ProductResponseDto> createProduct(@Valid @RequestBody ProductRequestDto dto) {
+    public ResponseEntity<ProductResponseDto> createProduct(@Valid @RequestBody RegisterProductDto dto) {
         ProductResponseDto response = service.createProduct(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
